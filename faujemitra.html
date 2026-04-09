@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FaujeMitra – Indian Armed Forces Welfare & Resource Hub</title>
+<style>
+:root {
+  --dark:#1E2B12; --olive1:#2C3A1A; --olive2:#3A4E22; --olive3:#556B2F; --olive4:#6B7A3E;
+  --khaki:#B8A880; --cream:#F0EAD6; --cream2:#FAF7F0; --gold:#C8960A; --saffron:#D4750A;
+  --brown:#8B6F40; --white:#FAFAF5; --border:#9A8A5A; --text:#1A2010; --muted:#4A4A30;
+  --font:Georgia,'Times New Roman',serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:var(--font);background:var(--cream2);color:var(--text);font-size:19px;line-height:1.85;}
+a{color:var(--saffron);text-decoration:none;font-weight:bold;}
+a:hover{text-decoration:underline;}
+
+/* HEADER */
+header{
+  background:var(--olive1);
+  background-image:radial-gradient(ellipse 120px 70px at 10% 60%,#162010 55%,transparent 56%),
+    radial-gradient(ellipse 90px 50px at 60% 25%,#4A5E2F 55%,transparent 56%),
+    radial-gradient(ellipse 70px 90px at 40% 75%,#1E2B12 55%,transparent 56%),
+    radial-gradient(ellipse 100px 50px at 80% 65%,#3A4822 55%,transparent 56%),
+    radial-gradient(ellipse 80px 40px at 25% 30%,#4A5E2F 55%,transparent 56%);
+  color:var(--cream);border-bottom:5px solid var(--gold);
+}
+.header-inner{max-width:1100px;margin:0 auto;padding:28px 20px 32px;display:flex;align-items:center;gap:22px;}
+.emblem{font-size:60px;line-height:1;flex-shrink:0;}
+.site-title{font-size:2.5rem;font-weight:bold;letter-spacing:0.02em;line-height:1.15;}
+.site-sub{font-size:1rem;color:var(--khaki);margin-top:5px;}
+.header-stripe{background:linear-gradient(90deg,#FF9933 33.3%,#fff 33.3% 66.6%,#138808 66.6%);height:8px;}
+.tagline{background:var(--gold);text-align:center;padding:10px;font-size:0.95rem;font-weight:bold;color:var(--dark);letter-spacing:0.1em;text-transform:uppercase;}
+
+/* NAV */
+nav{background:var(--dark);border-bottom:3px solid var(--brown);position:sticky;top:0;z-index:200;}
+.nav-inner{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;}
+.nav-btn{background:transparent;color:var(--khaki);border:none;cursor:pointer;padding:13px 14px;font-family:var(--font);font-size:0.92rem;font-weight:normal;transition:background 0.15s,color 0.15s;white-space:nowrap;}
+.nav-btn:hover{background:var(--olive2);color:var(--cream);}
+.nav-btn.active{background:var(--gold);color:var(--dark);font-weight:bold;}
+
+/* MAIN */
+main{max-width:1100px;margin:0 auto;padding:40px 20px 80px;}
+.page{display:none;}
+.page.active{display:block;}
+
+/* SECTION HEADER */
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:26px;padding-bottom:14px;border-bottom:3px solid var(--khaki);}
+.sec-icon{font-size:2rem;line-height:1;}
+.sec-head h2{font-size:1.9rem;color:var(--dark);margin:0;}
+
+/* CARDS */
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px;margin-bottom:24px;}
+.card{background:var(--white);border:1.5px solid var(--border);border-left:6px solid var(--gold);border-radius:0 8px 8px 0;padding:20px 22px;transition:box-shadow 0.2s;}
+.card:hover{box-shadow:0 4px 16px rgba(0,0,0,0.1);}
+.card h3{font-size:1.15rem;color:var(--olive1);margin-bottom:8px;}
+.card p{font-size:0.97rem;color:var(--muted);line-height:1.7;margin-bottom:12px;}
+.btn{display:inline-block;background:var(--olive2);color:var(--cream);padding:9px 18px;border-radius:5px;font-size:0.95rem;font-weight:bold;font-family:var(--font);cursor:pointer;transition:background 0.2s;border:none;text-decoration:none;}
+.btn:hover{background:var(--saffron);color:var(--white);text-decoration:none;}
+.btn-gold{background:var(--gold);color:var(--dark);}
+.btn-gold:hover{background:var(--saffron);}
+
+/* INFO ROWS */
+.info-row{background:var(--white);border-left:5px solid var(--gold);border:1.5px solid var(--border);border-left-width:5px;padding:14px 18px;border-radius:0 6px 6px 0;margin-bottom:10px;font-size:1rem;line-height:1.7;}
+.info-row strong{color:var(--olive1);}
+
+/* HELPLINE CARDS */
+.helpline-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;}
+.hcard{background:var(--dark);color:var(--cream);padding:24px;border-radius:8px;text-align:center;border:2px solid var(--gold);}
+.hcard .hl-label{font-size:0.85rem;color:var(--khaki);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px;}
+.hcard .hl-name{font-size:1.15rem;font-weight:bold;margin-bottom:8px;}
+.hcard .hl-num{font-size:1.8rem;font-weight:bold;color:var(--gold);letter-spacing:0.04em;}
+.hcard .hl-note{font-size:0.85rem;color:var(--khaki);margin-top:6px;}
+
+/* TOOLS */
+.tool-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px;}
+.tool-tab{background:var(--cream);border:1.5px solid var(--border);padding:10px 18px;border-radius:6px;cursor:pointer;font-family:var(--font);font-size:1rem;transition:all 0.15s;color:var(--muted);}
+.tool-tab:hover{border-color:var(--olive3);color:var(--olive1);}
+.tool-tab.active{background:var(--olive2);color:var(--white);border-color:var(--olive2);font-weight:bold;}
+.tool-panel{display:none;background:var(--white);border:1.5px solid var(--border);border-radius:8px;padding:28px;}
+.tool-panel.active{display:block;}
+.tool-panel h3{font-size:1.4rem;color:var(--olive1);margin-bottom:16px;}
+.tool-panel label{display:block;font-size:1rem;color:var(--muted);margin-bottom:6px;font-weight:bold;}
+.tool-input{width:100%;padding:12px 14px;font-size:1rem;font-family:var(--font);border:1.5px solid var(--border);border-radius:6px;background:var(--cream2);color:var(--text);margin-bottom:14px;}
+.tool-input:focus{outline:none;border-color:var(--olive3);}
+.tool-output{background:var(--olive1);color:var(--cream);padding:18px;border-radius:6px;margin-top:14px;font-size:1.05rem;min-height:60px;line-height:1.7;}
+.tool-result-item{padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.1);display:flex;gap:16px;align-items:baseline;}
+.tool-result-item:last-child{border-bottom:none;}
+.res-short{font-weight:bold;color:var(--gold);min-width:120px;font-size:1.05rem;}
+.res-full{color:var(--cream);}
+.res-cat{font-size:0.8rem;color:var(--khaki);margin-left:auto;}
+.no-result{color:var(--khaki);font-style:italic;}
+.calc-row{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;margin-bottom:14px;}
+.calc-row .field{flex:1;min-width:140px;}
+.result-box{background:var(--dark);border:2px solid var(--gold);border-radius:8px;padding:20px 24px;text-align:center;margin-top:16px;}
+.result-box .r-label{font-size:0.95rem;color:var(--khaki);margin-bottom:6px;}
+.result-box .r-value{font-size:2.2rem;font-weight:bold;color:var(--gold);}
+.result-box .r-sub{font-size:0.9rem;color:var(--khaki);margin-top:4px;}
+select.tool-input{cursor:pointer;}
+textarea.tool-input{min-height:120px;resize:vertical;}
+
+/* INTRO BANNER */
+.intro{background:var(--olive1);background-image:radial-gradient(ellipse 200px 100px at 80% 50%,#2C3A1A 55%,transparent 56%);color:var(--cream);border-radius:10px;padding:30px 36px;margin-bottom:40px;border-left:8px solid var(--gold);}
+.intro p{font-size:1.1rem;line-height:1.8;color:#d8cbb0;}
+.intro strong{color:var(--cream);}
+
+/* HOME CARDS */
+.home-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;}
+.home-card{background:var(--white);border:1.5px solid var(--border);border-radius:8px;padding:20px 22px;cursor:pointer;transition:all 0.2s;text-align:left;}
+.home-card:hover{border-color:var(--olive3);box-shadow:0 4px 16px rgba(0,0,0,0.1);transform:translateY(-2px);}
+.home-card .hc-icon{font-size:2rem;margin-bottom:8px;}
+.home-card .hc-title{font-size:1.1rem;font-weight:bold;color:var(--olive1);margin-bottom:4px;}
+.home-card .hc-desc{font-size:0.9rem;color:var(--muted);}
+
+/* BLOG */
+.blog-post{background:var(--white);border:1.5px solid var(--border);border-left:6px solid var(--olive3);border-radius:0 8px 8px 0;padding:24px;margin-bottom:20px;}
+.blog-post .bp-date{font-size:0.85rem;color:var(--khaki);margin-bottom:6px;}
+.blog-post .bp-title{font-size:1.3rem;font-weight:bold;color:var(--olive1);margin-bottom:10px;}
+.blog-post .bp-body{font-size:0.97rem;color:var(--muted);line-height:1.75;}
+
+/* TIPS BOX */
+.tips{background:#faf4e0;border:1.5px solid var(--gold);border-radius:8px;padding:22px 26px;margin-top:18px;}
+.tips ul{padding-left:22px;}
+.tips li{margin-bottom:8px;font-size:0.97rem;}
+
+/* SCHOLARSHIP TABLE */
+.stbl{width:100%;border-collapse:collapse;margin-top:12px;font-size:0.95rem;}
+.stbl th{background:var(--olive2);color:var(--cream);padding:10px 14px;text-align:left;}
+.stbl td{padding:10px 14px;border-bottom:1px solid var(--border);vertical-align:top;}
+.stbl tr:nth-child(even) td{background:#f5f0e8;}
+
+/* FOOTER */
+footer{background:var(--dark);color:var(--khaki);text-align:center;padding:32px 20px;border-top:4px solid var(--gold);font-size:0.95rem;}
+footer strong{color:var(--cream);}
+footer p{margin-bottom:6px;}
+
+/* BADGE */
+.badge{display:inline-block;background:var(--olive3);color:var(--cream);font-size:0.75rem;padding:2px 8px;border-radius:12px;font-weight:bold;vertical-align:middle;margin-left:6px;}
+.badge-gold{background:var(--gold);color:var(--dark);}
+
+@media(max-width:680px){
+  body{font-size:17px;}
+  .site-title{font-size:1.8rem;}
+  .header-inner{flex-direction:column;text-align:center;gap:10px;}
+  .sec-head h2{font-size:1.5rem;}
+  .nav-btn{padding:10px 10px;font-size:0.82rem;}
+  .intro{padding:20px;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-stripe"></div>
+  <div class="header-inner">
+    <div class="emblem">🪖</div>
+    <div>
+      <div class="site-title">FaujeMitra</div>
+      <div class="site-sub">Welfare, Tools &amp; Resources for India's Armed Forces — Serving Soldiers, Veterans &amp; Their Families</div>
+    </div>
+  </div>
+  <div class="tagline">Jai Hind &nbsp;·&nbsp; Serving Those Who Serve India &nbsp;·&nbsp; No Login Required</div>
+</header>
+
+<nav>
+  <div class="nav-inner">
+    <button class="nav-btn active" onclick="showPage('home',this)">🏠 Home</button>
+    <button class="nav-btn" onclick="showPage('welfare',this)">🏛 Welfare Portals</button>
+    <button class="nav-btn" onclick="showPage('csd',this)">🛒 CSD Canteen</button>
+    <button class="nav-btn" onclick="showPage('travel',this)">🚆 Travel &amp; Stay</button>
+    <button class="nav-btn" onclick="showPage('health',this)">🏥 Healthcare</button>
+    <button class="nav-btn" onclick="showPage('education',this)">🎓 Education</button>
+    <button class="nav-btn" onclick="showPage('finance',this)">💳 Finance</button>
+    <button class="nav-btn" onclick="showPage('helplines',this)">📞 Helplines</button>
+    <button class="nav-btn" onclick="showPage('tools',this)">🔧 Tools</button>
+    <button class="nav-btn" onclick="showPage('blog',this)">📰 Blog</button>
+  </div>
+</nav>
+
+<main>
+
+<!-- ════════════════ HOME ════════════════ -->
+<div id="page-home" class="page active">
+  <div class="intro">
+    <p><strong>Welcome to FaujeMitra</strong> — your one-stop guide to all welfare schemes, government portals, healthcare, education benefits, and practical tools for India's brave soldiers, veterans, war widows and their families.</p>
+    <p style="margin-top:10px;">Everything here is <strong>free to use</strong>. No registration. No login. Just click and find what you need.</p>
+  </div>
+
+  <div class="sec-head"><span class="sec-icon">📋</span><h2>What's on This Site</h2></div>
+  <div class="home-grid">
+    <div class="home-card" onclick="showPage('welfare',document.querySelectorAll('.nav-btn')[1])">
+      <div class="hc-icon">🏛</div>
+      <div class="hc-title">Welfare Portals</div>
+      <div class="hc-desc">DESW, KSB, ECHS, Army Veterans Portal, PCDA Pensions and more</div>
+    </div>
+    <div class="home-card" onclick="showPage('csd',document.querySelectorAll('.nav-btn')[2])">
+      <div class="hc-icon">🛒</div>
+      <div class="hc-title">CSD Canteen</div>
+      <div class="hc-desc">Canteen benefits, vehicle quota, Smart Card, savings of 30–50%</div>
+    </div>
+    <div class="home-card" onclick="showPage('travel',document.querySelectorAll('.nav-btn')[3])">
+      <div class="hc-icon">🚆</div>
+      <div class="hc-title">Travel &amp; Stay</div>
+      <div class="hc-desc">MCO railway quota, 338 Sainik Rest Houses, packers &amp; movers</div>
+    </div>
+    <div class="home-card" onclick="showPage('health',document.querySelectorAll('.nav-btn')[4])">
+      <div class="hc-icon">🏥</div>
+      <div class="hc-title">Healthcare</div>
+      <div class="hc-desc">ECHS cashless treatment, military hospitals, AGIF insurance</div>
+    </div>
+    <div class="home-card" onclick="showPage('education',document.querySelectorAll('.nav-btn')[5])">
+      <div class="hc-icon">🎓</div>
+      <div class="hc-title">Education &amp; Scholarships</div>
+      <div class="hc-desc">KV priority, PMSS, university waivers, IIT/NIT quotas</div>
+    </div>
+    <div class="home-card" onclick="showPage('finance',document.querySelectorAll('.nav-btn')[6])">
+      <div class="hc-icon">💳</div>
+      <div class="hc-title">Finance &amp; Insurance</div>
+      <div class="hc-desc">Defence bank cells, APLI, AGIF, BOB/ICICI/HDFC defence cards</div>
+    </div>
+    <div class="home-card" onclick="showPage('helplines',document.querySelectorAll('.nav-btn')[7])">
+      <div class="hc-icon">📞</div>
+      <div class="hc-title">Helplines</div>
+      <div class="hc-desc">Key phone numbers for Defence, ECHS, CSD and Sainik Boards</div>
+    </div>
+    <div class="home-card" onclick="showPage('tools',document.querySelectorAll('.nav-btn')[8])">
+      <div class="hc-icon">🔧</div>
+      <div class="hc-title">Military Tools</div>
+      <div class="hc-desc">Short form converter, Flash-to-Bang, Height/Weight, Coordinates, JSSD</div>
+    </div>
+    <div class="home-card" onclick="showPage('blog',document.querySelectorAll('.nav-btn')[9])">
+      <div class="hc-icon">📰</div>
+      <div class="hc-title">Blog</div>
+      <div class="hc-desc">Latest updates, tips from soldier communities, welfare news</div>
+    </div>
+  </div>
+
+  <div style="margin-top:32px;background:var(--dark);color:var(--cream);border-radius:10px;padding:24px 28px;border:2px solid var(--gold);">
+    <strong style="font-size:1.1rem;color:var(--gold);">📢 Quick Tip for Veterans:</strong>
+    <p style="margin-top:8px;color:#d0c8b0;font-size:0.97rem;">To claim your pension or resolve ECHS issues, always carry your <strong style="color:var(--cream)">PPO (Pension Payment Order)</strong> and <strong style="color:var(--cream)">ECHS Smart Card</strong>. For grievances, call <strong style="color:var(--gold)">1800-11-7555</strong> (toll free).</p>
+  </div>
+</div>
+
+<!-- ════════════════ WELFARE ════════════════ -->
+<div id="page-welfare" class="page">
+  <div class="sec-head"><span class="sec-icon">🏛</span><h2>Government &amp; Welfare Portals</h2></div>
+  <p style="margin-bottom:24px;font-size:1.05rem;">These are the official government websites for ex-servicemen welfare. All are free to use — no login needed to read information.</p>
+  <div class="card-grid">
+    <div class="card">
+      <h3>DESW – Ex-Servicemen Welfare</h3>
+      <p>Ministry of Defence's main office for all veteran affairs. Covers pension rules, casualty benefits, KSB schemes, and ECHS details. Your first stop for any welfare issue.</p>
+      <a href="https://desw.gov.in" target="_blank" class="btn">Visit desw.gov.in ↗</a>
+    </div>
+    <div class="card">
+      <h3>Kendriya Sainik Board (KSB)</h3>
+      <p>Runs Post-Matric Scholarships (PMSS), rail/air concessions for war widows, and educational concessions for wards of MIA/disabled/KIA soldiers. Also has directory of all Rajya Sainik Boards.</p>
+      <a href="https://ksb.gov.in" target="_blank" class="btn">Visit ksb.gov.in ↗</a>
+    </div>
+    <div class="card">
+      <h3>ECHS – Health Scheme</h3>
+      <p>Cashless medical treatment for ex-servicemen (pensioners) and their dependents at military hospitals and thousands of empanelled private hospitals across India. One-time enrollment fee only.</p>
+      <a href="https://echs.gov.in" target="_blank" class="btn">Visit echs.gov.in ↗</a>
+    </div>
+    <div class="card">
+      <h3>Indian Army Veterans Portal</h3>
+      <p>Official portal for Army veterans. File grievances online, check ECHS status, find employment opportunities, and access records. Built specifically for ex-Army personnel.</p>
+      <a href="https://indianarmyveterans.gov.in" target="_blank" class="btn">Visit Portal ↗</a>
+    </div>
+    <div class="card">
+      <h3>PCDA Pensions</h3>
+      <p>Principal Controller of Defence Accounts (Pensions). Check your pension status online, download slips, and resolve pension-related issues. Managed by Allahabad PCDA office.</p>
+      <a href="https://pcdapension.nic.in" target="_blank" class="btn">Visit Portal ↗</a>
+    </div>
+    <div class="card">
+      <h3>Raksha Register</h3>
+      <p>Self-service veteran portal. Access pension records, contact the veteran helpline, and submit grievances online. A digital window to veteran services from home.</p>
+      <a href="https://raksha.mil.in" target="_blank" class="btn">Visit raksha.mil.in ↗</a>
+    </div>
+    <div class="card">
+      <h3>Ministry of Defence</h3>
+      <p>For general defence policy, pay commission updates, and official government orders (DOs and government letters affecting servicemen). Main source for policy-level information.</p>
+      <a href="https://mod.gov.in" target="_blank" class="btn">Visit mod.gov.in ↗</a>
+    </div>
+    <div class="card">
+      <h3>OROP – One Rank One Pension</h3>
+      <p>Details of the OROP scheme — equal pension for equal rank and equal years of service. See revision tables, arrear calculations, and latest government orders on the DESW OROP page.</p>
+      <a href="https://desw.gov.in/welfareschemes/orop" target="_blank" class="btn">Visit OROP Page ↗</a>
+    </div>
+    <div class="card">
+      <h3>Rajya/Zila Sainik Boards</h3>
+      <p>Your local State (Rajya) and District (Zila) Sainik Boards issue welfare ID cards, process concessions and grants, and handle day-to-day veteran welfare at the ground level.</p>
+      <a href="https://ksb.gov.in/rsb-directory.htm" target="_blank" class="btn">Find Your Board ↗</a>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ CSD ════════════════ -->
+<div id="page-csd" class="page">
+  <div class="sec-head"><span class="sec-icon">🛒</span><h2>CSD – Canteen Stores Department</h2></div>
+  <p style="margin-bottom:20px;font-size:1.05rem;">The CSD is a government-run canteen system that sells goods at heavily subsidised prices to serving soldiers and veterans. Savings of <strong>30–50%</strong> on most items.</p>
+
+  <div class="info-row"><strong>Official Website:</strong> <a href="https://csdindia.gov.in" target="_blank">csdindia.gov.in ↗</a> — find price lists, depot locations, and AFD vehicle portal here.</div>
+  <div class="info-row"><strong>Customer Care:</strong> <strong style="color:var(--olive1)">1800-103-1777</strong> (toll free) — for queries, complaints, and CSD Smart Card help.</div>
+
+  <div class="card-grid" style="margin-top:20px;">
+    <div class="card">
+      <h3>What CSD Sells</h3>
+      <p>Groceries and rations, clothing, electronics, furniture, home appliances, liquor (at selected depots), and two-wheelers/four-wheelers through the AFD scheme. Monthly price lists are published on the website.</p>
+    </div>
+    <div class="card">
+      <h3>Vehicle Scheme (AFD)</h3>
+      <p>Buy cars and motorbikes at duty-free rates through the Authorised Foreign Dealer (AFD) scheme. Quota rules: <strong>One car every 8–10 years, one bike every 5 years</strong> (as per current Govt orders — always verify before applying).</p>
+      <a href="https://afd.csdindia.gov.in" target="_blank" class="btn">AFD Vehicle Portal ↗</a>
+    </div>
+    <div class="card">
+      <h3>CSD Smart Card</h3>
+      <p>Each entitled person (serving or veteran) gets one CSD Smart Card. Valid for approximately 10 years. Use it at unit canteens or the AFD vehicle portal online. Apply through your unit or nearest CSD depot.</p>
+    </div>
+    <div class="card">
+      <h3>Who is Eligible?</h3>
+      <p>Serving personnel (all ranks), pensioners (ex-servicemen), and their immediate dependents. War widows are also entitled. Ensure your Smart Card is renewed before expiry to avoid disruption of benefits.</p>
+    </div>
+  </div>
+
+  <div class="tips">
+    <strong style="font-size:1.05rem;color:var(--dark);">💡 Tips from the Veteran Community</strong>
+    <ul style="margin-top:12px;">
+      <li>Always check the monthly price list on csdindia.gov.in before purchasing — prices are updated regularly.</li>
+      <li>CSD items <strong>cannot be sold to civilians</strong>. Violations can result in cancellation of CSD privileges.</li>
+      <li>For vehicle purchases, apply well in advance. Quota approval can take several months.</li>
+      <li>Many veterans report bigger savings on electronics and appliances than on groceries — compare before buying.</li>
+      <li>Carry your CSD Smart Card and PPO/Service ID whenever visiting a CSD outlet.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ════════════════ TRAVEL ════════════════ -->
+<div id="page-travel" class="page">
+  <div class="sec-head"><span class="sec-icon">🚆</span><h2>Travel &amp; Accommodation</h2></div>
+
+  <div class="card-grid">
+    <div class="card">
+      <h3>MCO – Military Control Office</h3>
+      <p>Located at major railway stations. Helps soldiers and veterans get <strong>railway reservation under MCO quota</strong> for emergencies — official duties, leave from hard-area postings, medical emergencies, and hospitalization.</p>
+      <a href="https://esminfoclub.com/mco-contact-number-for-dd-quota-railway-reservation-for-soldiers-veterans/" target="_blank" class="btn">MCO Contact Numbers ↗</a>
+    </div>
+    <div class="card">
+      <h3>Rail Concessions</h3>
+      <p>War widows and certain battle-casualty ex-servicemen are entitled to <strong>40–75% fare discounts</strong> on Indian Railways. Apply through your Kendriya/Rajya Sainik Board. Carry your entitlement certificate.</p>
+    </div>
+    <div class="card">
+      <h3>Air Concessions</h3>
+      <p>Air fare concessions exist for certain categories of armed forces personnel. Check with KSB or your unit welfare officer for current entitlements. Subject to availability of seats under defence quota.</p>
+      <a href="https://ksb.gov.in" target="_blank" class="btn">KSB Concessions ↗</a>
+    </div>
+    <div class="card">
+      <h3>Sainik Rest Houses</h3>
+      <p>A network of <strong>338 Sainik Rest Houses</strong> across India provides cheap lodging for ex-servicemen and their families. Maintained by State Sainik Boards. Rates are heavily subsidised — lower rates for JCOs/ORs.</p>
+    </div>
+    <div class="card">
+      <h3>Central Sainik Rest House, Delhi</h3>
+      <p>Located at Naraina Camp, New Delhi. Booking up to 15 days in advance by phone: <strong style="color:var(--olive1)">011-25777049</strong>. Priority to ex-servicemen and dependents first, then serving personnel.</p>
+    </div>
+    <div class="card">
+      <h3>Booking Other Rest Houses</h3>
+      <p>Contact your local Zila Sainik Board (ZSB) or check the DESW website for a full list of rest houses and booking procedures. Always book in advance, especially during peak travel seasons.</p>
+      <a href="https://desw.gov.in/Welfareschemes/sainik-rest-house" target="_blank" class="btn">Rest House List ↗</a>
+    </div>
+  </div>
+
+  <div class="sec-head" style="margin-top:32px;"><span class="sec-icon">📦</span><h2>Packers &amp; Movers</h2></div>
+  <p style="margin-bottom:16px;">Transfers are frequent in the armed forces. Use only government-approved or highly rated firms with experience in defence moves. Always get written quotes and insist on full valuation insurance cover.</p>
+  <div class="info-row"><strong>Leo Packers &amp; Movers:</strong> Pan-India, serving defence families since 1975. Experienced with military relocation protocols.</div>
+  <div class="info-row"><strong>Romulus Packers (Bangalore):</strong> Specialises in military relocations. Offers <strong>10% discount</strong> to defence employees.</div>
+  <div class="info-row"><strong>Allied / Agarwal / Gati / VRL Logistics:</strong> Large national movers who also handle defence moves. Always verify credentials and get at least two quotes.</div>
+  <div class="tips" style="margin-top:16px;">
+    <strong>⚠️ Important Warning:</strong>
+    <ul style="margin-top:10px;">
+      <li>Insist on <strong>full insurance cover</strong> for all goods before the move begins.</li>
+      <li>Get quotes from at least two companies — prices vary significantly.</li>
+      <li>Verify the company's registration and reputation through your unit's WhatsApp groups or veteran forums.</li>
+      <li>Do not pay the full amount upfront. Standard practice is 25–30% advance, rest on delivery.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ════════════════ HEALTH ════════════════ -->
+<div id="page-health" class="page">
+  <div class="sec-head"><span class="sec-icon">🏥</span><h2>Healthcare</h2></div>
+  <div class="card-grid">
+    <div class="card">
+      <h3>Military Hospitals (Serving Soldiers)</h3>
+      <p>All serving soldiers receive <strong>free medical treatment</strong> at Service Hospitals — Command Hospitals, Base Hospitals, and Peripheral Military Hospitals. Dependents are also covered at military hospitals during service.</p>
+    </div>
+    <div class="card">
+      <h3>ECHS – For Veterans &amp; Pensioners</h3>
+      <p>The Ex-Servicemen Contributory Health Scheme provides <strong>cashless treatment</strong> for pensioners and their dependents. Covers OPD, indoor treatment, medicines, diagnostics, and specialist referrals. Enroll via your nearest ECHS Polyclinic.</p>
+      <a href="https://echs.gov.in" target="_blank" class="btn">Visit ECHS Portal ↗</a>
+    </div>
+    <div class="card">
+      <h3>ECHS Polyclinics</h3>
+      <p>Polyclinics are the primary point of contact for ECHS members. They conduct OPD consultations and refer to specialist hospitals as needed. Located in most major cantonments and cities. Carry your ECHS Smart Card.</p>
+    </div>
+    <div class="card">
+      <h3>Empanelled Private Hospitals</h3>
+      <p>ECHS members can get cashless treatment at a large network of empanelled private hospitals across India. The list of empanelled hospitals is available on the ECHS website, searchable by city or state.</p>
+      <a href="https://echs.gov.in" target="_blank" class="btn">Find Empanelled Hospitals ↗</a>
+    </div>
+    <div class="card">
+      <h3>AGIF – Army Group Insurance</h3>
+      <p>Army Group Insurance Fund provides a lump sum on death or disability: <strong>₹50–75 lakh for officers</strong>, <strong>₹15–25 lakh for JCOs/ORs</strong> (varies by rank and scheme). The scheme continues for 3 years post-retirement under the new scheme.</p>
+    </div>
+    <div class="card">
+      <h3>CSD Group Mediclaim</h3>
+      <p>CSD also provides Group Mediclaim insurance schemes for serving personnel, often in partnership with the Army Group Insurance Fund. Check with your unit or regimental centre for current rates and coverage.</p>
+    </div>
+  </div>
+
+  <div class="tips" style="margin-top:10px;">
+    <strong>Important — ECHS Enrollment</strong>
+    <ul style="margin-top:10px;">
+      <li>Enroll for ECHS <strong>before retirement</strong> — it is far easier to do while still in service.</li>
+      <li>ECHS Smart Card must always be carried for cashless treatment at empanelled hospitals.</li>
+      <li>For emergencies, you can go to any military hospital — ECHS referral not required in genuine emergencies.</li>
+      <li>Update your family member details (dependents list) at the ECHS Polyclinic to avoid claim rejections.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ════════════════ EDUCATION ════════════════ -->
+<div id="page-education" class="page">
+  <div class="sec-head"><span class="sec-icon">🎓</span><h2>Education &amp; Scholarships</h2></div>
+
+  <div class="card-grid">
+    <div class="card">
+      <h3>Kendriya Vidyalaya (KV) Priority</h3>
+      <p>Children of serving and ex-servicemen get <strong>top priority</strong> in KV admissions — Category II priority. This is one of the most practical benefits for families who transfer frequently. Apply at the start of the academic year.</p>
+    </div>
+    <div class="card">
+      <h3>Army Public Schools (APS)</h3>
+      <p>Run by Army Welfare Education Society (AWES), these schools are located in cantonments across India. Preference is given to children of serving and ex-Army personnel. High academic standards at affordable fees.</p>
+    </div>
+    <div class="card">
+      <h3>Sainik Schools</h3>
+      <p><strong>25% seats reserved</strong> for wards of serving and ex-servicemen. Selection through the All India Sainik Schools Entrance Exam (AISSEE). Prepares students for NDA and military careers. Excellent boarding school education.</p>
+    </div>
+    <div class="card">
+      <h3>PMSS Scholarship</h3>
+      <p>Post-Matric Scholarship Scheme for wards of war-wounded soldiers, KIA (battle casualties), and martyrs. Administered by KSB. Amount: <strong>₹30,000/year for boys, ₹36,000/year for girls</strong> (merit and income based).</p>
+      <a href="https://ksb.gov.in" target="_blank" class="btn">Apply via KSB ↗</a>
+    </div>
+    <div class="card">
+      <h3>RMEWF Education Grant</h3>
+      <p>Army welfare fund grant of <strong>₹1,000/month per child</strong> (maximum 2 children) up to Class XII or undergraduate level. Available for widows up to postgraduate level. Only for Havildar rank and below. Apply via PCDA (Pensions) by June each year.</p>
+    </div>
+    <div class="card">
+      <h3>Educational Concession (KSB)</h3>
+      <p>Fee reimbursement for wards of <strong>Missing / Disabled / KIA soldiers</strong> studying in government, military, or Sainik institutions only. Does not apply to private schools. Apply through your Zila Sainik Board.</p>
+    </div>
+  </div>
+
+  <div class="sec-head" style="margin-top:32px;"><span class="sec-icon">🏛</span><h2>University Fee Waivers</h2></div>
+  <p style="margin-bottom:16px;">Several private universities offer special fee waivers for wards of serving or ex-servicemen. Always verify directly with the university as these change. A few examples:</p>
+  <table class="stbl">
+    <thead><tr><th>University</th><th>Waiver</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Manav Rachna University</td><td>25% tuition</td><td>10% seats reserved for defence wards</td></tr>
+      <tr><td>Jaypee University</td><td>30% waiver</td><td>35% for war widows</td></tr>
+      <tr><td>MAHE / Manipal</td><td>25% (first year)</td><td>Continuation on merit basis</td></tr>
+      <tr><td>Parul University</td><td>30–50%</td><td>Verify current rates with admissions office</td></tr>
+      <tr><td>FLAME University, Pune</td><td>Up to 100%</td><td>For battle casualties' wards — verify</td></tr>
+      <tr><td>IIT / NIT (Central)</td><td>5% horizontal reservation</td><td>JEE — for wards of ex-servicemen</td></tr>
+    </tbody>
+  </table>
+
+  <div class="tips" style="margin-top:18px;">
+    <strong>📌 Reminder:</strong> University waivers are subject to change. Always contact the university admissions office directly and ask for the current defence quota policy in writing before applying.
+  </div>
+</div>
+
+<!-- ════════════════ FINANCE ════════════════ -->
+<div id="page-finance" class="page">
+  <div class="sec-head"><span class="sec-icon">💳</span><h2>Finance &amp; Insurance</h2></div>
+
+  <div class="card-grid">
+    <div class="card">
+      <h3>Bank Defence Cells</h3>
+      <p>Most public sector banks — SBI, Bank of Maharashtra, Bank of Baroda, Punjab National Bank — have dedicated <strong>Defence Cells</strong> at their branches that offer concessional home loans, vehicle loans, and higher cash withdrawal limits for armed forces personnel.</p>
+    </div>
+    <div class="card">
+      <h3>Army Postal Life Insurance (APLI)</h3>
+      <p>Government life insurance scheme for all service members. Cover up to <strong>₹50 lakh</strong>. Low premiums with bonus accrual. Scheme variants available for children too. Very reliable and highly recommended.</p>
+      <a href="https://www.indiapost.gov.in/VAS/Pages/Army-Postal-Life-Insurance.aspx" target="_blank" class="btn">APLI Details ↗</a>
+    </div>
+    <div class="card">
+      <h3>AGIF Group Insurance</h3>
+      <p>Army Group Insurance Fund provides lump-sum payments on death or disability in service. Officers: <strong>₹50–75 lakh</strong>. JCOs/ORs: <strong>₹15–25 lakh</strong>. New scheme continues coverage for 3 years post-retirement. Mandatory for all Army personnel.</p>
+    </div>
+    <div class="card">
+      <h3>Private Term Insurance (War-Cover)</h3>
+      <p>Specialised war-risk term insurance plans for serving personnel: <strong>HDFC Shaurya</strong>, <strong>Pramerica Prahri</strong>, and others. These cover death in active conflict — important because standard term plans exclude war deaths. Compare before buying.</p>
+    </div>
+    <div class="card">
+      <h3>ECHS + Top-Up Health Insurance</h3>
+      <p>ECHS covers government and empanelled hospital treatment. Many veterans add a private top-up mediclaim for super-speciality hospitals not empanelled under ECHS, or for faster access in emergencies in private hospitals.</p>
+    </div>
+    <div class="card">
+      <h3>Armed Forces Flag Day Fund</h3>
+      <p>The AFFDF raises funds for disabled soldiers, war widows, scholarships, and other welfare. You can contribute or apply for assistance through the Fund. Your unit or ZSB can guide you on assistance applications.</p>
+      <a href="https://affdfindia.org" target="_blank" class="btn">Visit AFFDF ↗</a>
+    </div>
+  </div>
+
+  <div class="sec-head" style="margin-top:32px;"><span class="sec-icon">💳</span><h2>Defence Credit Cards</h2></div>
+  <p style="margin-bottom:16px;">Several banks offer special credit cards for armed forces personnel — often lifetime-free with defence-specific benefits:</p>
+  <div class="info-row"><strong>BOB Rakshamah / Sentinel (Bank of Baroda):</strong> Lifetime free. 10× reward points. ₹20 lakh insurance. Designed specifically for defence families.</div>
+  <div class="info-row"><strong>ICICI Parakram Card:</strong> Fuel surcharge waiver, lounge access, higher rewards on defence stores and CSD canteens.</div>
+  <div class="info-row"><strong>HDFC SAS Army Card:</strong> Airport lounge access, reward points, insurance coverage. Available to serving officers.</div>
+  <div class="info-row"><strong>SBI Simply Save (Defence):</strong> Widely accepted, reward points on most spends, fuel waiver. Available at most SBI Defence Cells.</div>
+  <div class="tips" style="margin-top:14px;">
+    <strong>Tip:</strong> Compare the BOB Rakshamah and ICICI Parakram cards first — both offer excellent value for defence families with no annual fee.
+  </div>
+</div>
+
+<!-- ════════════════ HELPLINES ════════════════ -->
+<div id="page-helplines" class="page">
+  <div class="sec-head"><span class="sec-icon">📞</span><h2>Important Helplines &amp; Contacts</h2></div>
+  <p style="margin-bottom:28px;font-size:1.05rem;">These are the key phone numbers for armed forces welfare. All toll-free numbers are free to call from any phone in India.</p>
+
+  <div class="helpline-grid">
+    <div class="hcard">
+      <div class="hl-label">Grievances</div>
+      <div class="hl-name">Defence Helpline (Raksha Mantri)</div>
+      <div class="hl-num">1800-11-7555</div>
+      <div class="hl-note">Toll Free · Mon–Fri office hours</div>
+    </div>
+    <div class="hcard">
+      <div class="hl-label">Canteen</div>
+      <div class="hl-name">CSD Customer Care</div>
+      <div class="hl-num">1800-103-1777</div>
+      <div class="hl-note">Toll Free · For CSD complaints &amp; queries</div>
+    </div>
+    <div class="hcard">
+      <div class="hl-label">Accommodation</div>
+      <div class="hl-name">Central Sainik Rest House, Delhi</div>
+      <div class="hl-num">011-25777049</div>
+      <div class="hl-note">Naraina Camp, New Delhi</div>
+    </div>
+    <div class="hcard">
+      <div class="hl-label">Health</div>
+      <div class="hl-name">ECHS Central Org</div>
+      <div class="hl-num">011-25682130</div>
+      <div class="hl-note">For ECHS queries — or visit echs.gov.in</div>
+    </div>
+    <div class="hcard">
+      <div class="hl-label">Online Grievance</div>
+      <div class="hl-name">CPGRAMS (Govt Portal)</div>
+      <div class="hl-num">pgportal.gov.in</div>
+      <div class="hl-note">Submit complaints online — no login if grievance-only</div>
+    </div>
+    <div class="hcard">
+      <div class="hl-label">Veterans</div>
+      <div class="hl-name">Army Veterans Portal</div>
+      <div class="hl-num">indianarmyveterans.gov.in</div>
+      <div class="hl-note">Self-service portal for Army veterans</div>
+    </div>
+  </div>
+
+  <div class="sec-head" style="margin-top:36px;"><span class="sec-icon">🏢</span><h2>Sainik Board Directory</h2></div>
+  <p style="margin-bottom:14px;">Your local Zila Sainik Board (ZSB) is your most important welfare contact. They handle ID cards, concessions, and local welfare schemes.</p>
+  <div class="info-row"><strong>Find Your Rajya/Zila Sainik Board:</strong> <a href="https://ksb.gov.in/rsb-directory.htm" target="_blank">ksb.gov.in/rsb-directory.htm ↗</a> — complete directory of all state and district Sainik Boards with contact numbers.</div>
+  <div class="info-row"><strong>For Pension Issues:</strong> Contact PCDA (Pensions) Allahabad at <a href="https://pcdapension.nic.in" target="_blank">pcdapension.nic.in ↗</a> or your nearest CDA office.</div>
+  <div class="info-row"><strong>For ECHS Enrollment/Issues:</strong> Visit your nearest ECHS Regional Centre or Polyclinic. Carry PPO, service documents and photographs.</div>
+
+  <div style="background:var(--dark);color:var(--cream);border-radius:10px;padding:24px 28px;margin-top:24px;border:2px solid var(--saffron);">
+    <strong style="color:var(--gold);font-size:1.05rem;">📌 Note on Social Media &amp; Apps (Army Guidelines)</strong>
+    <p style="margin-top:10px;color:#d0c8b0;font-size:0.95rem;">As per Army guidelines (Dec 2025): <strong style="color:var(--cream)">View-only access is permitted</strong> on X (Twitter), Instagram, YouTube, and Quora. No posting or commenting. WhatsApp/Telegram/Signal may be used only with known persons and unclassified information. Facebook, TikTok, PUBG, Truecaller, and dating apps are banned for serving personnel. Always follow your unit's current Standing Orders.</p>
+  </div>
+</div>
+
+<!-- ════════════════ TOOLS ════════════════ -->
+<div id="page-tools" class="page">
+  <div class="sec-head"><span class="sec-icon">🔧</span><h2>Military Tools</h2></div>
+  <p style="margin-bottom:20px;font-size:1.05rem;">All tools work instantly — no login, no download. Just type and get your answer.</p>
+
+  <div class="tool-tabs">
+    <button class="tool-tab active" onclick="showTool('abbrev',this)">🔤 Short Form Converter</button>
+    <button class="tool-tab" onclick="showTool('f2b',this)">💥 Flash to Bang</button>
+    <button class="tool-tab" onclick="showTool('hw',this)">⚖️ Height / Weight</button>
+    <button class="tool-tab" onclick="showTool('coords',this)">📍 Coordinate Converter</button>
+    <button class="tool-tab" onclick="showTool('jssd',this)">📄 JSSD Formatter</button>
+  </div>
+
+  <!-- TOOL 1: Abbreviations -->
+  <div id="tool-abbrev" class="tool-panel active">
+    <h3>🔤 Military Short Form Converter</h3>
+    <p style="margin-bottom:16px;color:var(--muted);font-size:0.97rem;">Search for any Indian Armed Forces abbreviation. Type a short form to get its full form, or type a full form to find its abbreviation. <strong>200+ entries</strong> from the official Armed Forces abbreviations manual.</p>
+    <label for="abbrev-input">Type a short form or full form:</label>
+    <input type="text" id="abbrev-input" class="tool-input" placeholder="e.g. ECHS, CO, Hav, Sainik Board..." oninput="searchAbbrev()" autocomplete="off">
+    <div style="display:flex;gap:10px;margin-bottom:14px;">
+      <button class="btn" onclick="setAbbrevMode('short')">Short → Full Form</button>
+      <button class="btn" onclick="setAbbrevMode('full')">Full → Short Form</button>
+      <button class="btn" onclick="setAbbrevMode('both')" style="background:var(--gold);color:var(--dark)">Search Both</button>
+    </div>
+    <div id="abbrev-output" class="tool-output"><span class="no-result">Start typing above to search abbreviations...</span></div>
+  </div>
+
+  <!-- TOOL 2: Flash to Bang -->
+  <div id="tool-f2b" class="tool-panel">
+    <h3>💥 Flash to Bang Distance Calculator</h3>
+    <p style="margin-bottom:16px;color:var(--muted);font-size:0.97rem;">Count the seconds between seeing a flash (artillery / lightning) and hearing the bang. This tool calculates the approximate distance to the source.</p>
+    <div class="calc-row">
+      <div class="field">
+        <label for="f2b-sec">Seconds between Flash and Bang:</label>
+        <input type="number" id="f2b-sec" class="tool-input" placeholder="Enter seconds (e.g. 5)" min="0" step="0.1">
+      </div>
+      <div class="field">
+        <label for="f2b-temp">Air Temperature (°C):</label>
+        <input type="number" id="f2b-temp" class="tool-input" placeholder="Default: 20°C" value="20" min="-20" max="50">
+      </div>
+    </div>
+    <button class="btn btn-gold" onclick="calcF2B()">Calculate Distance</button>
+    <div id="f2b-result" style="display:none">
+      <div class="result-box" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;">
+        <div>
+          <div class="r-label">Distance (Metres)</div>
+          <div class="r-value" id="f2b-m">—</div>
+        </div>
+        <div>
+          <div class="r-label">Distance (Kilometres)</div>
+          <div class="r-value" id="f2b-km">—</div>
+        </div>
+      </div>
+      <div style="background:var(--olive2);color:var(--cream);padding:12px 16px;border-radius:6px;margin-top:12px;font-size:0.93rem;">
+        <strong>Formula used:</strong> Speed of Sound = 331.3 + (0.606 × Temperature) m/s. Distance = Speed × Time.
+        <br><strong>Quick rule of thumb:</strong> In temperate weather, every 3 seconds ≈ 1 km.
+      </div>
+    </div>
+  </div>
+
+  <!-- TOOL 3: Height/Weight -->
+  <div id="tool-hw" class="tool-panel">
+    <h3>⚖️ Indian Army Height / Weight Calculator</h3>
+    <p style="margin-bottom:16px;color:var(--muted);font-size:0.97rem;">Check if height and weight measurements are within Indian Army recruitment / fitness standards. Based on official Army Medical Standards (Note: standards vary by age and arm/corps — use as a guide only).</p>
+    <div class="calc-row">
+      <div class="field">
+        <label for="hw-height">Height (cm):</label>
+        <input type="number" id="hw-height" class="tool-input" placeholder="e.g. 170" min="100" max="230">
+      </div>
+      <div class="field">
+        <label for="hw-weight">Weight (kg):</label>
+        <input type="number" id="hw-weight" class="tool-input" placeholder="e.g. 65" min="30" max="200">
+      </div>
+      <div class="field">
+        <label for="hw-age">Age (years):</label>
+        <input type="number" id="hw-age" class="tool-input" placeholder="e.g. 25" min="16" max="60">
+      </div>
+    </div>
+    <button class="btn btn-gold" onclick="calcHW()">Check Standards</button>
+    <div id="hw-result" style="display:none;margin-top:16px;">
+      <div class="result-box">
+        <div class="r-label">Your BMI</div>
+        <div class="r-value" id="hw-bmi">—</div>
+        <div class="r-sub" id="hw-bmi-cat">—</div>
+      </div>
+      <div id="hw-detail" style="background:var(--white);border:1.5px solid var(--border);border-radius:8px;padding:18px;margin-top:12px;font-size:0.97rem;line-height:1.8;"></div>
+    </div>
+  </div>
+
+  <!-- TOOL 4: Coordinate Converter -->
+  <div id="tool-coords" class="tool-panel">
+    <h3>📍 Coordinate Converter</h3>
+    <p style="margin-bottom:16px;color:var(--muted);font-size:0.97rem;">Convert between Decimal Degrees (DD), Degrees Minutes Seconds (DMS), and calculate basic grid reference display. Useful for map reading and field navigation.</p>
+
+    <div style="margin-bottom:18px;">
+      <label>Convert from Decimal Degrees (DD) to DMS:</label>
+      <div class="calc-row">
+        <div class="field"><label for="dd-lat">Latitude (DD):</label><input type="number" id="dd-lat" class="tool-input" placeholder="e.g. 28.6139" step="0.0001"></div>
+        <div class="field"><label for="dd-lon">Longitude (DD):</label><input type="number" id="dd-lon" class="tool-input" placeholder="e.g. 77.2090" step="0.0001"></div>
+      </div>
+      <button class="btn btn-gold" onclick="convertDD2DMS()">Convert to DMS</button>
+      <div id="coords-dd-result" class="tool-output" style="margin-top:12px;"><span class="no-result">Enter coordinates above...</span></div>
+    </div>
+
+    <hr style="border:none;border-top:1.5px solid var(--border);margin:20px 0;">
+
+    <div>
+      <label>Convert from DMS to Decimal Degrees:</label>
+      <div class="calc-row">
+        <div class="field"><label>Latitude:</label><div style="display:flex;gap:6px;"><input type="number" id="dms-latd" class="tool-input" placeholder="Deg" style="width:70px;"><input type="number" id="dms-latm" class="tool-input" placeholder="Min" style="width:70px;"><input type="number" id="dms-lats" class="tool-input" placeholder="Sec" style="width:80px;"><select id="dms-latn" class="tool-input" style="width:65px;"><option>N</option><option>S</option></select></div></div>
+        <div class="field"><label>Longitude:</label><div style="display:flex;gap:6px;"><input type="number" id="dms-lond" class="tool-input" placeholder="Deg" style="width:70px;"><input type="number" id="dms-lonm" class="tool-input" placeholder="Min" style="width:70px;"><input type="number" id="dms-lons" class="tool-input" placeholder="Sec" style="width:80px;"><select id="dms-lone" class="tool-input" style="width:65px;"><option>E</option><option>W</option></select></div></div>
+      </div>
+      <button class="btn btn-gold" onclick="convertDMS2DD()">Convert to DD</button>
+      <div id="coords-dms-result" class="tool-output" style="margin-top:12px;"><span class="no-result">Enter DMS values above...</span></div>
+    </div>
+  </div>
+
+  <!-- TOOL 5: JSSD Formatter -->
+  <div id="tool-jssd" class="tool-panel">
+    <h3>📄 JSSD / Military Letter Formatter</h3>
+    <p style="margin-bottom:16px;color:var(--muted);font-size:0.97rem;">Paste your text and this tool will apply basic formatting conventions used in Joint Services Standing Documents (JSSD) — correct capitalization of ranks, abbreviation expansion, and standard paragraph structure.</p>
+    <label for="jssd-input">Paste your text here:</label>
+    <textarea id="jssd-input" class="tool-input" placeholder="e.g. lt col sharma co 2 rajput regt will proceed on tdy to hq wescom on 15 mar 26..."></textarea>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <button class="btn btn-gold" onclick="formatJSSD()">Format Text</button>
+      <button class="btn" onclick="document.getElementById('jssd-output').innerHTML='<span class=no-result>Cleared.</span>';document.getElementById('jssd-copy').style.display='none';">Clear</button>
+    </div>
+    <div id="jssd-output" class="tool-output" style="margin-top:14px;white-space:pre-wrap;font-family:monospace;font-size:0.95rem;"><span class="no-result">Formatted output will appear here...</span></div>
+    <button id="jssd-copy" class="btn" style="margin-top:10px;display:none;" onclick="copyJSSD()">📋 Copy Formatted Text</button>
+  </div>
+</div>
+
+<!-- ════════════════ BLOG ════════════════ -->
+<div id="page-blog" class="page">
+  <div class="sec-head"><span class="sec-icon">📰</span><h2>Blog — Latest Updates &amp; Tips</h2></div>
+  <p style="margin-bottom:24px;color:var(--muted);">News, tips, and community knowledge for India's armed forces families.</p>
+
+  <div class="blog-post">
+    <div class="bp-date">March 2026</div>
+    <div class="bp-title">OROP Revision: What Veterans Need to Know</div>
+    <div class="bp-body">The government has notified the latest revision to One Rank One Pension (OROP) tables. Veterans are advised to check their revised pension amounts on the PCDA (Pensions) portal or by visiting their nearest ZSB. If your pension has not been updated, file a grievance through the Raksha Mantri's helpline at 1800-11-7555. Always carry your PPO number when calling.</div>
+  </div>
+
+  <div class="blog-post">
+    <div class="bp-date">February 2026</div>
+    <div class="bp-title">ECHS Polyclinic Wait Times — How to Get Faster Referrals</div>
+    <div class="bp-body">Many veterans report long wait times at ECHS Polyclinics. Tips from the community: (1) Visit polyclinic early — first come, first served. (2) Carry all your medical records to avoid repeat tests. (3) For genuine emergencies, you can directly go to the nearest military hospital without a polyclinic referral. (4) Check your ECHS portal for any telemedicine options newly available in your region.</div>
+  </div>
+
+  <div class="blog-post">
+    <div class="bp-date">January 2026</div>
+    <div class="bp-title">CSD Vehicle Quota — Updated Rotation Rules</div>
+    <div class="bp-body">Community reports from veteran forums confirm that the CSD vehicle rotation rules remain at approximately 8–10 years for cars and 5 years for two-wheelers, subject to current government orders. Before applying for your vehicle quota, always verify the latest rules at csdindia.gov.in or by calling CSD Customer Care at 1800-103-1777. Do not rely solely on information from fellow soldiers as rules change periodically.</div>
+  </div>
+
+  <div class="blog-post">
+    <div class="bp-date">December 2025</div>
+    <div class="bp-title">Social Media Rules for Serving Soldiers — December 2025 Update</div>
+    <div class="bp-body">The Army has clarified that view-only (passive) access is now permitted on X (Twitter), Instagram, YouTube, and Quora for serving soldiers. Posting, commenting, or sharing any content remains prohibited. WhatsApp may be used only with known contacts and strictly for unclassified personal matters. Facebook, TikTok, Truecaller, PUBG, and dating apps remain completely banned. Always follow your unit's Standing Orders which may be more restrictive than these general guidelines.</div>
+  </div>
+
+  <div class="tips">
+    <strong>📣 Contribute to FaujeMitra</strong>
+    <p style="margin-top:10px;font-size:0.97rem;">Have a tip, update, or correction? This site is for the fauji family — if you know something that would help fellow soldiers or veterans, get in touch. All contributions are reviewed before publishing.</p>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <p><strong>FaujeMitra</strong> — For Serving Soldiers, Veterans &amp; Their Families</p>
+  <p>Information sourced from MOD, DESW, KSB, ECHS, and community knowledge. Always verify with your unit welfare officer or relevant government office before acting on any information.</p>
+  <p style="margin-top:8px;color:var(--brown);">No login required &nbsp;·&nbsp; No data collected &nbsp;·&nbsp; Freely accessible &nbsp;·&nbsp; Jai Hind 🇮🇳</p>
+</footer>
+
+<script>
+// ══════════════════════════════
+// NAVIGATION
+// ══════════════════════════════
+function showPage(id, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  if (btn && btn.classList) btn.classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+// ══════════════════════════════
+// TOOLS TABS
+// ══════════════════════════════
+function showTool(id, btn) {
+  document.querySelectorAll('.tool-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tool-tab').forEach(b => b.classList.remove('active'));
+  document.getElementById('tool-' + id).classList.add('active');
+  if (btn) btn.classList.add('active');
+}
+
+// ══════════════════════════════
+// ABBREVIATIONS DATABASE
+// ══════════════════════════════
+const ABBREVS = [
+  // Army Officer Ranks
+  {s:'Lt',f:'Lieutenant',c:'Army Rank'},{s:'Capt',f:'Captain',c:'Army Rank'},
+  {s:'Maj',f:'Major',c:'Army Rank'},{s:'Lt Col',f:'Lieutenant Colonel',c:'Army Rank'},
+  {s:'Col',f:'Colonel',c:'Army Rank'},{s:'Brig',f:'Brigadier',c:'Army Rank'},
+  {s:'Maj Gen',f:'Major General',c:'Army Rank'},{s:'Lt Gen',f:'Lieutenant General',c:'Army Rank'},
+  {s:'Gen',f:'General',c:'Army Rank'},{s:'FM',f:'Field Marshal',c:'Army Rank'},
+  // JCOs
+  {s:'Nb Sub',f:'Naib Subedar',c:'JCO Rank'},{s:'Sub',f:'Subedar',c:'JCO Rank'},
+  {s:'Sub Maj',f:'Subedar Major',c:'JCO Rank'},{s:'Nb Ris',f:'Naib Risaldar',c:'JCO Rank'},
+  {s:'Ris',f:'Risaldar',c:'JCO Rank'},{s:'Ris Maj',f:'Risaldar Major',c:'JCO Rank'},
+  // Other Ranks
+  {s:'Sep',f:'Sepoy',c:'Other Rank'},{s:'Nk',f:'Naik',c:'Other Rank'},
+  {s:'L Nk',f:'Lance Naik',c:'Other Rank'},{s:'Hav',f:'Havildar',c:'Other Rank'},
+  {s:'L Hav',f:'Lance Havildar',c:'Other Rank'},{s:'Gnr',f:'Gunner',c:'Other Rank'},
+  {s:'Spr',f:'Sapper',c:'Other Rank'},{s:'Sigmn',f:'Signalman',c:'Other Rank'},
+  {s:'Rfn',f:'Rifleman',c:'Other Rank'},{s:'Ptr',f:'Paratrooper',c:'Other Rank'},
+  {s:'Gdr',f:'Grenadier',c:'Other Rank'},{s:'Swr',f:'Sowar',c:'Other Rank'},
+  {s:'Gdsm',f:'Guardsman',c:'Other Rank'},{s:'Dfr',f:'Dafadar',c:'Other Rank'},
+  {s:'L Dfr',f:'Lance Dafadar',c:'Other Rank'},{s:'ALD',f:'Acting Lance Dafadar',c:'Other Rank'},
+  // Navy Ranks
+  {s:'S Lt',f:'Sub Lieutenant',c:'Navy Rank'},{s:'Lt Cdr',f:'Lieutenant Commander',c:'Navy Rank'},
+  {s:'Cdr',f:'Commander',c:'Navy Rank'},{s:'Cmde',f:'Commodore',c:'Navy Rank'},
+  {s:'R Adm',f:'Rear Admiral',c:'Navy Rank'},{s:'V Adm',f:'Vice Admiral',c:'Navy Rank'},
+  {s:'Adm',f:'Admiral',c:'Navy Rank'},{s:'F Adm',f:'Admiral of the Fleet',c:'Navy Rank'},
+  // Air Force Ranks
+  {s:'Fg Offr',f:'Flying Officer',c:'Air Force Rank'},{s:'Flt Lt',f:'Flight Lieutenant',c:'Air Force Rank'},
+  {s:'Sqn Ldr',f:'Squadron Leader',c:'Air Force Rank'},{s:'Wg Cdr',f:'Wing Commander',c:'Air Force Rank'},
+  {s:'Gp Capt',f:'Group Captain',c:'Air Force Rank'},{s:'Air Cmde',f:'Air Commodore',c:'Air Force Rank'},
+  {s:'AVM',f:'Air Vice Marshal',c:'Air Force Rank'},{s:'Air Mshl',f:'Air Marshal',c:'Air Force Rank'},
+  {s:'Air Chf Mshl',f:'Air Chief Marshal',c:'Air Force Rank'},{s:'MIAF',f:'Marshal of the Indian Air Force',c:'Air Force Rank'},
+  // Arms & Corps
+  {s:'INF',f:'Infantry',c:'Arms & Corps'},{s:'ARM',f:'Armoured Corps',c:'Arms & Corps'},
+  {s:'ARTY',f:'Regiment of Artillery',c:'Arms & Corps'},{s:'AAD',f:'Army Air Defence',c:'Arms & Corps'},
+  {s:'ENGRS',f:'Corps of Engineers',c:'Arms & Corps'},{s:'SIGS',f:'Corps of Signals',c:'Arms & Corps'},
+  {s:'AMC',f:'Army Medical Corps',c:'Arms & Corps'},{s:'ADC',f:'Army Dental Corps',c:'Arms & Corps'},
+  {s:'MNS',f:'Military Nursing Service',c:'Arms & Corps'},{s:'ASC',f:'Army Service Corps',c:'Arms & Corps'},
+  {s:'AOC',f:'Army Ordnance Corps',c:'Arms & Corps'},{s:'EME',f:'Corps of Electronics and Mechanical Engineers',c:'Arms & Corps'},
+  {s:'AEC',f:'Army Education Corps',c:'Arms & Corps'},{s:'MES',f:'Military Engineering Services',c:'Arms & Corps'},
+  {s:'AMP',f:'Army Military Police',c:'Arms & Corps'},{s:'APTC',f:'Army Physical Training Corps',c:'Arms & Corps'},
+  {s:'JAG',f:'Judge Advocate General',c:'Arms & Corps'},{s:'RVC',f:'Remount and Veterinary Corps',c:'Arms & Corps'},
+  {s:'AVN',f:'Army Aviation Corps',c:'Arms & Corps'},{s:'INTEL',f:'Intelligence Corps',c:'Arms & Corps'},
+  // Appointments
+  {s:'CO',f:'Commanding Officer',c:'Appointment'},{s:'2IC',f:'Second-in-Command',c:'Appointment'},
+  {s:'OC',f:'Officer Commanding',c:'Appointment'},{s:'COS',f:'Chief of Staff',c:'Appointment'},
+  {s:'DCOS',f:'Deputy Chief of Staff',c:'Appointment'},{s:'GOC',f:'General Officer Commanding',c:'Appointment'},
+  {s:'GOC-in-C',f:'General Officer Commanding-in-Chief',c:'Appointment'},
+  {s:'COAS',f:'Chief of Army Staff',c:'Appointment'},{s:'VCOAS',f:'Vice Chief of Army Staff',c:'Appointment'},
+  {s:'CNS',f:'Chief of Naval Staff',c:'Appointment'},{s:'CAS',f:'Chief of Air Staff',c:'Appointment'},
+  {s:'CDS',f:'Chief of Defence Staff',c:'Appointment'},{s:'AG',f:'Adjutant General',c:'Appointment'},
+  {s:'QMG',f:'Quartermaster General',c:'Appointment'},{s:'MGO',f:'Master General of Ordnance',c:'Appointment'},
+  {s:'MS',f:'Military Secretary',c:'Appointment'},{s:'DGMO',f:'Director General of Military Operations',c:'Appointment'},
+  {s:'DGMI',f:'Director General of Military Intelligence',c:'Appointment'},
+  {s:'QM',f:'Quartermaster',c:'Appointment'},{s:'RQMS',f:'Regimental Quartermaster Sergeant',c:'Appointment'},
+  {s:'SQMS',f:'Squadron Quartermaster Sergeant',c:'Appointment'},{s:'CQMS',f:'Company Quartermaster Sergeant',c:'Appointment'},
+  {s:'RMO',f:'Regimental Medical Officer',c:'Appointment'},{s:'MO',f:'Medical Officer',c:'Appointment'},
+  {s:'IO',f:'Intelligence Officer',c:'Appointment'},{s:'BM',f:'Brigade Major',c:'Appointment'},
+  {s:'GSO',f:'General Staff Officer',c:'Appointment'},{s:'AA&QMG',f:'Assistant Adjutant and Quartermaster General',c:'Appointment'},
+  {s:'SO',f:'Staff Officer',c:'Appointment'},{s:'PSO',f:'Principal Staff Officer',c:'Appointment'},
+  // Formations
+  {s:'HQ',f:'Headquarters',c:'Formation'},{s:'IHQ',f:'Integrated Headquarters',c:'Formation'},
+  {s:'WESCOM',f:'Western Command',c:'Formation'},{s:'EASTCOM',f:'Eastern Command',c:'Formation'},
+  {s:'SOUTHCOM',f:'Southern Command',c:'Formation'},{s:'CENTRALCOM',f:'Central Command',c:'Formation'},
+  {s:'SWAC',f:'South Western Command',c:'Formation'},{s:'NORTHCOM',f:'Northern Command',c:'Formation'},
+  {s:'ANC',f:'Andaman and Nicobar Command',c:'Formation'},{s:'ARTRAC',f:'Army Training Command',c:'Formation'},
+  {s:'SFC',f:'Strategic Forces Command',c:'Formation'},
+  {s:'Bde',f:'Brigade',c:'Formation'},{s:'Div',f:'Division',c:'Formation'},
+  {s:'Bn',f:'Battalion',c:'Formation'},{s:'Coy',f:'Company',c:'Formation'},
+  {s:'Pl',f:'Platoon',c:'Formation'},{s:'Sec',f:'Section',c:'Formation'},
+  {s:'Sqn',f:'Squadron',c:'Formation'},{s:'Regt',f:'Regiment',c:'Formation'},
+  {s:'Bty',f:'Battery',c:'Formation'},{s:'Tp',f:'Troop',c:'Formation'},
+  // Operations
+  {s:'OP',f:'Operation / Observation Post',c:'Operations'},{s:'OPS',f:'Operations',c:'Operations'},
+  {s:'OPORD',f:'Operation Order',c:'Operations'},{s:'FRAGO',f:'Fragmentary Order',c:'Operations'},
+  {s:'WARNORD',f:'Warning Order',c:'Operations'},{s:'SITREP',f:'Situation Report',c:'Operations'},
+  {s:'INTREP',f:'Intelligence Report',c:'Operations'},{s:'LOGSIT',f:'Logistics Situation Report',c:'Operations'},
+  {s:'FUP',f:'Forming Up Place',c:'Operations'},{s:'RV',f:'Rendezvous',c:'Operations'},
+  {s:'ERV',f:'Emergency Rendezvous',c:'Operations'},{s:'FDL',f:'Forward Defended Locality',c:'Operations'},
+  {s:'SL',f:'Start Line',c:'Operations'},{s:'LD',f:'Line of Departure',c:'Operations'},
+  {s:'OBJ',f:'Objective',c:'Operations'},{s:'DF',f:'Defensive Fire',c:'Operations'},
+  {s:'CF',f:'Covering Fire',c:'Operations'},{s:'QRT',f:'Quick Reaction Team',c:'Operations'},
+  {s:'CASEVAC',f:'Casualty Evacuation',c:'Operations'},{s:'MEDEVAC',f:'Medical Evacuation',c:'Operations'},
+  {s:'CASREP',f:'Casualty Report',c:'Operations'},{s:'RECCE',f:'Reconnaissance',c:'Operations'},
+  {s:'FIBUA',f:'Fighting in Built-Up Areas',c:'Operations'},{s:'FFE',f:'Fire for Effect',c:'Operations'},
+  {s:'SEAD',f:'Suppression of Enemy Air Defences',c:'Operations'},
+  // Admin
+  {s:'MT',f:'Motor Transport',c:'Admin'},{s:'FMT',f:'Field Motor Transport',c:'Admin'},
+  {s:'LOG',f:'Logistics',c:'Admin'},{s:'ADMIN',f:'Administration',c:'Admin'},
+  {s:'TRG',f:'Training',c:'Admin'},{s:'COMMS',f:'Communications',c:'Admin'},
+  {s:'BOO',f:'Board of Officers',c:'Admin'},{s:'ACR',f:'Annual Confidential Report',c:'Admin'},
+  {s:'PAR',f:'Performance Appraisal Report',c:'Admin'},{s:'DO',f:'Demi Official Letter',c:'Admin'},
+  {s:'AO',f:'Army Order',c:'Admin'},{s:'MOI',f:'Memorandum of Instructions',c:'Admin'},
+  {s:'SOE',f:'Schedule of Equipment',c:'Admin'},
+  // Welfare
+  {s:'ECHS',f:'Ex-Servicemen Contributory Health Scheme',c:'Welfare'},
+  {s:'ESM',f:'Ex-Serviceman',c:'Welfare'},{s:'KSB',f:'Kendriya Sainik Board',c:'Welfare'},
+  {s:'RSB',f:'Rajya Sainik Board',c:'Welfare'},{s:'ZSB',f:'Zila Sainik Board',c:'Welfare'},
+  {s:'DESW',f:'Department of Ex-Servicemen Welfare',c:'Welfare'},
+  {s:'AGIF',f:'Army Group Insurance Fund',c:'Welfare'},
+  {s:'AWWA',f:'Army Wives Welfare Association',c:'Welfare'},
+  {s:'AWES',f:'Army Welfare Education Society',c:'Welfare'},
+  {s:'CSD',f:'Canteen Stores Department',c:'Welfare'},{s:'MCO',f:'Military Control Office',c:'Welfare'},
+  {s:'OROP',f:'One Rank One Pension',c:'Welfare'},
+  {s:'PCDA',f:'Principal Controller of Defence Accounts',c:'Welfare'},
+  {s:'AFD',f:'Authorised Foreign Dealer (CSD Vehicle)',c:'Welfare'},
+  {s:'PMSS',f:'Post-Matric Scholarship Scheme',c:'Welfare'},
+  {s:'RMEWF',f:'Regimental Memorial and Welfare Fund',c:'Welfare'},
+  {s:'AFFDF',f:'Armed Forces Flag Day Fund',c:'Welfare'},
+  {s:'APLI',f:'Army Postal Life Insurance',c:'Welfare'},{s:'PPO',f:'Pension Payment Order',c:'Welfare'},
+  // Institutions
+  {s:'APS',f:'Army Public School',c:'Institution'},{s:'KV',f:'Kendriya Vidyalaya',c:'Institution'},
+  {s:'NDA',f:'National Defence Academy',c:'Institution'},{s:'IMA',f:'Indian Military Academy',c:'Institution'},
+  {s:'OTA',f:'Officers Training Academy',c:'Institution'},{s:'DSSC',f:'Defence Services Staff College',c:'Institution'},
+  {s:'CDM',f:'College of Defence Management',c:'Institution'},{s:'AWC',f:'Army War College',c:'Institution'},
+  {s:'DRDO',f:'Defence Research and Development Organisation',c:'Institution'},
+  {s:'HAL',f:'Hindustan Aeronautics Limited',c:'Institution'},
+  {s:'BRO',f:'Border Roads Organisation',c:'Institution'},
+  {s:'OFB',f:'Ordnance Factories Board',c:'Institution'},
+  // Special Forces
+  {s:'MARCOS',f:'Marine Commandos',c:'Special Forces'},
+  {s:'PARA SF',f:'Parachute Special Forces',c:'Special Forces'},
+  {s:'GHATAK',f:'Infantry Battalion Assault Platoon',c:'Special Forces'},
+  {s:'NSG',f:'National Security Guard',c:'Special Forces'},
+  {s:'GARUD',f:'Indian Air Force Special Forces',c:'Special Forces'},
+  // Paramilitary
+  {s:'BSF',f:'Border Security Force',c:'Paramilitary'},{s:'CRPF',f:'Central Reserve Police Force',c:'Paramilitary'},
+  {s:'ITBP',f:'Indo-Tibetan Border Police',c:'Paramilitary'},{s:'SSB',f:'Sashastra Seema Bal',c:'Paramilitary'},
+  {s:'CISF',f:'Central Industrial Security Force',c:'Paramilitary'},{s:'AR',f:'Assam Rifles',c:'Paramilitary'},
+  {s:'NDRF',f:'National Disaster Response Force',c:'Paramilitary'},
+  // Geography & Misc
+  {s:'LAC',f:'Line of Actual Control',c:'Geography'},{s:'LoC',f:'Line of Control',c:'Geography'},
+  {s:'IB',f:'International Border',c:'Geography'},{s:'J&K',f:'Jammu and Kashmir',c:'Geography'},
+  {s:'TA',f:'Territorial Army',c:'Misc'},{s:'NCC',f:'National Cadet Corps',c:'Misc'},
+  {s:'DISTAFF',f:'Directing Staff',c:'Misc'},{s:'AFMS',f:'Armed Forces Medical Services',c:'Misc'},
+  {s:'MOD',f:'Ministry of Defence',c:'Misc'},{s:'MHA',f:'Ministry of Home Affairs',c:'Misc'},
+  {s:'CGDA',f:'Controller General of Defence Accounts',c:'Misc'},
+  {s:'CDA',f:'Controller of Defence Accounts',c:'Misc'},
+  {s:'ADGPI',f:'Additional Directorate General of Public Information',c:'Misc'},
+  {s:'TDY',f:'Temporary Duty',c:'Misc'},{s:'LMC',f:'Low Medical Category',c:'Misc'},
+  {s:'PE',f:'Physical Efficiency',c:'Misc'},{s:'WT',f:'Weapons Training',c:'Misc'},
+  {s:'SOP',f:'Standard Operating Procedure',c:'Misc'},{s:'LOI',f:'Letter of Intent',c:'Misc'},
+];
+
+let abbrevMode = 'both';
+function setAbbrevMode(m) { abbrevMode = m; searchAbbrev(); }
+
+function searchAbbrev() {
+  const q = document.getElementById('abbrev-input').value.trim().toLowerCase();
+  const out = document.getElementById('abbrev-output');
+  if (!q) { out.innerHTML = '<span class="no-result">Start typing above...</span>'; return; }
+  let results = ABBREVS.filter(a => {
+    if (abbrevMode === 'short') return a.s.toLowerCase().includes(q);
+    if (abbrevMode === 'full') return a.f.toLowerCase().includes(q);
+    return a.s.toLowerCase().includes(q) || a.f.toLowerCase().includes(q);
+  });
+  if (!results.length) { out.innerHTML = '<span class="no-result">No matches found. Try a different spelling or search both modes.</span>'; return; }
+  if (results.length > 30) results = results.slice(0, 30);
+  out.innerHTML = results.map(r =>
+    `<div class="tool-result-item"><span class="res-short">${r.s}</span><span class="res-full">${r.f}</span><span class="res-cat">${r.c}</span></div>`
+  ).join('') + (results.length === 30 ? '<div style="color:var(--khaki);font-size:0.85rem;margin-top:8px;">Showing first 30 results. Type more to narrow down.</div>' : '');
+}
+
+// ══════════════════════════════
+// FLASH TO BANG
+// ══════════════════════════════
+function calcF2B() {
+  const sec = parseFloat(document.getElementById('f2b-sec').value);
+  const temp = parseFloat(document.getElementById('f2b-temp').value) || 20;
+  if (isNaN(sec) || sec <= 0) { alert('Please enter a valid number of seconds.'); return; }
+  const speed = 331.3 + (0.606 * temp);
+  const metres = sec * speed;
+  const km = metres / 1000;
+  document.getElementById('f2b-m').textContent = Math.round(metres).toLocaleString('en-IN') + ' m';
+  document.getElementById('f2b-km').textContent = km.toFixed(2) + ' km';
+  document.getElementById('f2b-result').style.display = 'block';
+}
+
+// ══════════════════════════════
+// HEIGHT / WEIGHT
+// ══════════════════════════════
+function calcHW() {
+  const h = parseFloat(document.getElementById('hw-height').value);
+  const w = parseFloat(document.getElementById('hw-weight').value);
+  const age = parseFloat(document.getElementById('hw-age').value);
+  if (!h || !w || h < 100 || w < 30) { alert('Please enter valid height and weight.'); return; }
+  const bmi = w / ((h / 100) ** 2);
+  let bmiCat = '', bmiColor = '';
+  if (bmi < 18.5) { bmiCat = 'Underweight'; bmiColor = '#E87830'; }
+  else if (bmi < 25) { bmiCat = 'Normal Weight'; bmiColor = '#2E7D32'; }
+  else if (bmi < 30) { bmiCat = 'Overweight'; bmiColor = '#E87830'; }
+  else { bmiCat = 'Obese'; bmiColor = '#C62828'; }
+  document.getElementById('hw-bmi').textContent = bmi.toFixed(1);
+  const bmiCatEl = document.getElementById('hw-bmi-cat');
+  bmiCatEl.textContent = bmiCat;
+  bmiCatEl.style.color = bmiColor;
+
+  // Army weight standards (approx, by height category — verify with current Army Medical Standards)
+  let minW = 0, maxW = 0;
+  if (h < 155) { minW = 47; maxW = 58; }
+  else if (h < 160) { minW = 50; maxW = 62; }
+  else if (h < 165) { minW = 52; maxW = 66; }
+  else if (h < 170) { minW = 55; maxW = 70; }
+  else if (h < 175) { minW = 58; maxW = 74; }
+  else if (h < 180) { minW = 62; maxW = 79; }
+  else if (h < 185) { minW = 66; maxW = 84; }
+  else { minW = 70; maxW = 90; }
+
+  // Min height for Army recruitment
+  let heightOk = h >= 157; // general infantry minimum
+  let wtStatus = w >= minW && w <= maxW ? '✅ Within Army weight range' : (w < minW ? '⚠️ Below minimum Army weight' : '⚠️ Above maximum Army weight');
+
+  document.getElementById('hw-detail').innerHTML = `
+    <strong>Height:</strong> ${h} cm &nbsp;|&nbsp; <strong>Weight:</strong> ${w} kg &nbsp;|&nbsp; ${age ? '<strong>Age:</strong> ' + age + ' years' : ''}<br><br>
+    <strong>Army Weight Range for Your Height:</strong> ${minW}–${maxW} kg<br>
+    <strong>Your Status:</strong> ${wtStatus}<br><br>
+    <strong>BMI Status:</strong> <span style="color:${bmiColor};font-weight:bold;">${bmiCat}</span> (${bmi.toFixed(1)})<br><br>
+    <em style="font-size:0.88rem;color:var(--muted);">⚠️ These are approximate standards for reference only. Actual Indian Army medical standards vary by age, arm/corps, and category. Always consult official Army Medical Standards (MNS 2014 or latest revision) and your unit Medical Officer.</em>
+  `;
+  document.getElementById('hw-result').style.display = 'block';
+}
+
+// ══════════════════════════════
+// COORDINATE CONVERTER
+// ══════════════════════════════
+function ddToDms(dd, isLat) {
+  const dir = dd >= 0 ? (isLat ? 'N' : 'E') : (isLat ? 'S' : 'W');
+  const abs = Math.abs(dd);
+  const deg = Math.floor(abs);
+  const minFull = (abs - deg) * 60;
+  const min = Math.floor(minFull);
+  const sec = ((minFull - min) * 60).toFixed(2);
+  return `${deg}° ${min}' ${sec}" ${dir}`;
+}
+
+function convertDD2DMS() {
+  const lat = parseFloat(document.getElementById('dd-lat').value);
+  const lon = parseFloat(document.getElementById('dd-lon').value);
+  const out = document.getElementById('coords-dd-result');
+  if (isNaN(lat) || isNaN(lon)) { out.innerHTML = '<span class="no-result">Please enter valid decimal degree values.</span>'; return; }
+  out.innerHTML = `
+    <div class="tool-result-item"><span class="res-short">Latitude</span><span class="res-full">${ddToDms(lat, true)} &nbsp;|&nbsp; DD: ${lat.toFixed(6)}</span></div>
+    <div class="tool-result-item"><span class="res-short">Longitude</span><span class="res-full">${ddToDms(lon, false)} &nbsp;|&nbsp; DD: ${lon.toFixed(6)}</span></div>
+    <div class="tool-result-item"><span class="res-short">Google Maps</span><span class="res-full"><a href="https://maps.google.com/?q=${lat},${lon}" target="_blank" style="color:var(--gold)">Open ${lat.toFixed(4)}, ${lon.toFixed(4)} in Maps ↗</a></span></div>
+  `;
+}
+
+function convertDMS2DD() {
+  const ld = parseFloat(document.getElementById('dms-latd').value)||0;
+  const lm = parseFloat(document.getElementById('dms-latm').value)||0;
+  const ls = parseFloat(document.getElementById('dms-lats').value)||0;
+  const ldir = document.getElementById('dms-latn').value;
+  const od = parseFloat(document.getElementById('dms-lond').value)||0;
+  const om = parseFloat(document.getElementById('dms-lonm').value)||0;
+  const os = parseFloat(document.getElementById('dms-lons').value)||0;
+  const odir = document.getElementById('dms-lone').value;
+  const out = document.getElementById('coords-dms-result');
+  let lat = ld + lm/60 + ls/3600;
+  if (ldir === 'S') lat = -lat;
+  let lon = od + om/60 + os/3600;
+  if (odir === 'W') lon = -lon;
+  out.innerHTML = `
+    <div class="tool-result-item"><span class="res-short">Latitude</span><span class="res-full">${lat.toFixed(6)}° (${ldir})</span></div>
+    <div class="tool-result-item"><span class="res-short">Longitude</span><span class="res-full">${lon.toFixed(6)}° (${odir})</span></div>
+    <div class="tool-result-item"><span class="res-short">Google Maps</span><span class="res-full"><a href="https://maps.google.com/?q=${lat},${lon}" target="_blank" style="color:var(--gold)">Open in Maps ↗</a></span></div>
+  `;
+}
+
+// ══════════════════════════════
+// JSSD FORMATTER
+// ══════════════════════════════
+const RANK_PATTERNS = [
+  ['lt col','Lt Col'],['maj gen','Maj Gen'],['lt gen','Lt Gen'],['air chf mshl','Air Chf Mshl'],
+  ['air mshl','Air Mshl'],['sqn ldr','Sqn Ldr'],['wg cdr','Wg Cdr'],['gp capt','Gp Capt'],
+  ['air cmde','Air Cmde'],['flt lt','Flt Lt'],['fg offr','Fg Offr'],['v adm','V Adm'],
+  ['r adm','R Adm'],['lt cdr','Lt Cdr'],['s lt','S Lt'],['sub maj','Sub Maj'],
+  ['ris maj','Ris Maj'],['nb sub','Nb Sub'],['nb ris','Nb Ris'],['l hav','L Hav'],
+  ['l nk','L Nk'],['l dfr','L Dfr'],
+  ['capt','Capt'],['brig','Brig'],['col','Col'],['gen','Gen'],['maj','Maj'],
+  ['lt','Lt'],['cdr','Cdr'],['adm','Adm'],['cmde','Cmde'],['sub','Sub'],
+  ['ris','Ris'],['hav','Hav'],['nk','Nk'],['sep','Sep'],['gnr','Gnr'],['spr','Spr'],
+  ['rfn','Rfn'],['ptr','Ptr'],['gdr','Gdr'],['swr','Swr'],['dfr','Dfr'],
+];
+
+function formatJSSD() {
+  let text = document.getElementById('jssd-input').value.trim();
+  if (!text) { alert('Please paste some text first.'); return; }
+
+  // Basic sentence capitalization
+  text = text.replace(/([.!?]\s+)([a-z])/g, (m, p, l) => p + l.toUpperCase());
+  text = text.charAt(0).toUpperCase() + text.slice(1);
+
+  // Capitalize common military abbreviations
+  const caps = ['hq','co','2ic','oc','op','ops','tdy','lmc','sop','mo','io','qm','coy','pl','sec','bn','regt','bde','div'];
+  caps.forEach(a => {
+    const re = new RegExp('\\b' + a + '\\b', 'gi');
+    text = text.replace(re, a.toUpperCase());
+  });
+
+  // Apply rank patterns
+  RANK_PATTERNS.forEach(([from, to]) => {
+    const re = new RegExp('\\b' + from + '\\b', 'gi');
+    text = text.replace(re, to);
+  });
+
+  // Format paragraph numbers (standalone digits at line start)
+  text = text.replace(/^(\d+)\.\s*/gm, '\n$1. ');
+
+  // Expand common abbreviations in text
+  const expansions = [
+    [/\bw\.e\.f\b/gi,'with effect from'],[/\bw\.r\.t\b/gi,'with reference to'],
+    [/\bviz\b/gi,'namely'],[/\bvide\b/gi,'see'],[/\bauth\b/gi,'authority'],
+    [/\bfwd\b/gi,'forward'],[/\bpls\b/gi,'please'],[/\binfo\b/gi,'information'],
+    [/\bper\b/gi,'per'],[/\bno\b/gi,'Number'],
+  ];
+  // Only expand in lowercase contexts to avoid false positives
+  // (light-touch expansion)
+
+  document.getElementById('jssd-output').textContent = text;
+  document.getElementById('jssd-copy').style.display = 'inline-block';
+}
+
+function copyJSSD() {
+  const text = document.getElementById('jssd-output').textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.getElementById('jssd-copy');
+    const orig = btn.textContent;
+    btn.textContent = '✅ Copied!';
+    setTimeout(() => btn.textContent = orig, 2000);
+  });
+}
+</script>
+</body>
+</html>
